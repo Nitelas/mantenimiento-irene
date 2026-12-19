@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mantenimiento Irene</title>
+<meta name="theme-color" content="#b0103f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Irene">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Serif+Display&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>try{if(localStorage.getItem('mi-big')==='1')document.documentElement.classList.add('big')}catch(e){}</script>
+<script src="config.js"></script>
+</head>
+<body>
+<a class="skip" href="#view">Ir al contenido</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M20 31 9.5 20.6A6.3 6.3 0 0 1 20 12.2a6.3 6.3 0 0 1 10.5 8.4Z" fill="#b0103f"/></svg>
+    <p class="brand">Mantenimiento Irene</p>
+    <button class="set" type="button" id="settingsBtn" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      <span id="meName">Ajustes</span>
+    </button>
+  </div>
+  <div class="wrap hello">
+    <h1 id="heroTitle">Hola</h1>
+    <p id="heroSub"></p>
+  </div>
+</header>
+
+<div class="wrap" id="noticeHost"></div>
+<main class="wrap" id="view" tabindex="-1"><p class="empty">Cargando…</p></main>
+
+<nav class="tabs" aria-label="Secciones de la app">
+  <ul>
+    <li><a href="#inicio" data-r="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a></li>
+    <li><a href="#agenda" data-r="agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Citas<span class="badge" id="agBadge" hidden></span></a></li>
+    <li><a href="#uni" data-r="uni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg>Uni</a></li>
+    <li><a href="#cuentas" data-r="cuentas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10h9M4 14h9"/></svg>Gastos</a></li>
+    <li><a href="#ciclo" data-r="ciclo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/></svg>Regla</a></li>
+  </ul>
+</nav>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form id="dlgForm" method="dialog" novalidate>
+    <h2 id="dlgTitle"></h2>
+    <p id="dlgHelp" class="help"></p>
+    <div id="dlgBody"></div>
+    <p id="dlgErr" class="err" role="alert"></p>
+    <div class="dlg-actions" id="dlgActions"></div>
+  </form>
+</dialog>
+
+<!-- Inicio de sesión -->
+<section class="screen" id="login" hidden aria-labelledby="loginTitle">
+  <div class="box">
+    <svg viewBox="0 0 40 40" width="72" height="72" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fff"/><path d="M20 31 9.5 20.6A6.3 6.3 0 0 1 20 12.2a6.3 6.3 0 0 1 10.5 8.4Z" fill="#b0103f"/></svg>
+    <h1 id="loginTitle">Mantenimiento Irene</h1>
+    <p>La app de Irene y David.</p>
+    <form class="panel" id="loginForm" novalidate>
+      <h2 id="loginMode" style="font-size:1.6rem">Entrar</h2>
+      <div class="f"><label for="lEmail">Correo electrónico</label><input id="lEmail" name="email" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="lPass">Contraseña</label><input id="lPass" name="password" type="password" autocomplete="current-password" required minlength="6"><span class="hint" id="lPassHint">Mínimo 6 caracteres.</span></div>
+      <p class="err" id="loginErr" role="alert"></p>
+      <button class="btn full" type="submit" id="loginSubmit">Entrar</button>
+      <p style="text-align:center;margin-top:1rem"><button type="button" class="linkbtn" id="toggleMode">¿Es la primera vez? Crea tu cuenta</button></p>
+      <p style="text-align:center;margin:0"><button type="button" class="linkbtn" id="forgot">He olvidado la contraseña</button></p>
+    </form>
+  </div>
+</section>
+
+<!-- Elegir quién eres -->
+<section class="screen" id="who" hidden aria-labelledby="whoTitle">
+  <div class="box">
+    <h1 id="whoTitle">¿Quién eres?</h1>
+    <p>Solo te lo preguntamos una vez. Después la app ya sabrá quién eres.</p>
+    <div class="who-opts">
+      <button type="button" data-act="pickWho" data-who="Irene" id="pickIrene"><i style="background:#b0103f" aria-hidden="true">I</i>Irene<small></small></button>
+      <button type="button" data-act="pickWho" data-who="David" id="pickDavid"><i style="background:#0b5f70" aria-hidden="true">D</i>David<small></small></button>
+    </div>
+    <p class="err" id="whoErr" role="alert" style="color:#fff"></p>
+  </div>
+</section>
+
+<div id="toastHost" role="status" aria-live="polite"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

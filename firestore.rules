@@ -1,0 +1,49 @@
+rules_version = '2';
+// Mantenimiento Irene — reglas de seguridad
+// Solo las dos personas que han elegido "Irene" o "David" pueden ver o tocar datos.
+// La uni y el ciclo solo los puede cambiar Irene.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function member() { return signedIn() && exists(/databases/$(database)/documents/members/$(request.auth.uid)); }
+    function who() { return get(/databases/$(database)/documents/members/$(request.auth.uid)).data.who; }
+    function isIrene() { return member() && who() == 'Irene'; }
+
+    // Cada nombre (Irene / David) solo lo puede reclamar una persona, una vez.
+    match /roles/{name} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && name in ['Irene', 'David']
+        && request.resource.data.uid == request.auth.uid
+        && !exists(/databases/$(database)/documents/members/$(request.auth.uid));
+      allow update, delete: if false;
+    }
+
+    match /members/{uid} {
+      allow read: if member() || (signedIn() && request.auth.uid == uid);
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.who in ['Irene', 'David']
+        && getAfter(/databases/$(database)/documents/roles/$(request.resource.data.who)).data.uid == uid;
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.who == resource.data.who;
+      allow delete: if false;
+
+      // Tokens de notificaciones de cada móvil
+      match /tokens/{token} {
+        allow read, write: if signedIn() && request.auth.uid == uid;
+      }
+    }
+
+    // Compartido entre los dos
+    match /events/{id}   { allow read, write: if member(); }
+    match /expenses/{id} { allow read, write: if member(); }
+
+    // Lo ven los dos, solo Irene lo cambia
+    match /subjects/{id} { allow read: if member(); allow write: if isIrene(); }
+    match /classes/{id}  { allow read: if member(); allow write: if isIrene(); }
+    match /attend/{id}   { allow read: if member(); allow write: if isIrene(); }
+    match /exams/{id}    { allow read: if member(); allow write: if isIrene(); }
+    match /periods/{id}  { allow read: if member(); allow write: if isIrene(); }
+  }
+}
